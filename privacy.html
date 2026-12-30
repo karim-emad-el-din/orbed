@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أوربد · الأمان والخصوصية</title>
+<meta name="description" content="إزاي أوربد بيحفظ بياناتك: كلمات السر متشفرة ومحدش يقدر يشوفها، مفيش بيع بيانات، ومين صاحب التطبيق.">
+<link rel="canonical" href="https://orbed.pages.dev/privacy.html">
+<meta property="og:title" content="أوربد · الأمان والخصوصية">
+<meta property="og:description" content="كلمات السر متشفرة ومحدش يقدر يشوفها. مفيش بيع بيانات. ومين صاحب التطبيق.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#5b2a86">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#f0eef4;--card:#fff;--fg:#1c1b22;--mut:#6d6a78;--line:#e6e3ee;--pri:#5b2a86;--acc:#ff9f43}
+*{box-sizing:border-box;margin:0;font-family:"Noto Sans Arabic",Tahoma,sans-serif}
+body{background:var(--bg);color:var(--fg);max-width:480px;margin:auto;min-height:100vh;padding-bottom:28px}
+.hd{background:var(--card);padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 0 var(--line);position:sticky;top:0;z-index:5}
+.hd b{font-size:20px;color:var(--pri);font-weight:800;display:flex;align-items:center;gap:6px}
+.hd a{margin-right:auto;color:var(--pri);font-size:13px;font-weight:700;text-decoration:none}
+.wrap{padding:12px 10px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:10px;box-shadow:0 1px 3px #0001}
+.card h2{font-size:16px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.card p{font-size:14px;line-height:1.85;color:var(--fg)}
+.card p+p{margin-top:8px}
+.mut{color:var(--mut);font-size:12.5px}
+ul{margin:8px 18px 0 0;padding:0;font-size:14px;line-height:1.9}
+li{margin-bottom:4px}
+.hero{background:linear-gradient(150deg,#5b2a86,#8338ec);color:#fff;border-radius:18px;padding:18px;margin-bottom:10px}
+.hero b{font-size:19px;display:block;margin-bottom:6px}
+.hero span{font-size:13px;opacity:.95;line-height:1.8}
+.badge{display:inline-block;background:#eaf7ee;color:#1e7a3c;border-radius:10px;padding:2px 8px;font-size:11.5px;font-weight:700;margin:2px 0 0 4px}
+.owner{background:linear-gradient(180deg,#fbf8ff,#fff);border:1px solid var(--line);border-radius:18px;padding:18px 16px;text-align:center;position:relative;overflow:hidden}
+.owner:before{content:"";position:absolute;inset:-40% -20% auto;height:120px;background:radial-gradient(60% 100% at 50% 0,#5b2a8622,transparent)}
+.ke{width:58px;height:58px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;
+  font-family:Georgia,"Times New Roman",serif;font-size:22px;font-weight:700;color:#fff;letter-spacing:.5px;
+  background:linear-gradient(140deg,#5b2a86,#8338ec 55%,#d81b60);box-shadow:0 6px 18px #5b2a8640;position:relative}
+.oname{font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:700;letter-spacing:.6px;line-height:1.2;
+  background:linear-gradient(120deg,#3d1a5e,#7b2ff7 45%,#d81b60);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+.otitle{display:inline-block;margin-top:0;background:#f1ecfa;color:var(--pri);border-radius:999px;padding:4px 13px;font-size:12.5px;font-weight:700}
+.orow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.oline{width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,#8338ec,#d81b60);margin:12px auto 0}
+.olinks{display:flex;justify-content:center;gap:9px;margin-top:14px;flex-wrap:wrap}
+.olink{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:7px 12px;font-size:12.5px;color:var(--fg);font-weight:700}
+.olink svg{display:block}
+.olink.soon{opacity:.55;border-style:dashed;cursor:default}
+.olink[data-k="whatsapp"]{background:#e9f9ef;border-color:#bfe9cd;color:#0f7a3d}
+.olink[data-k="facebook"]{background:#eef3ff;border-color:#c8d8ff;color:#1b4fd8}
+.ohint{font-size:11.5px;color:var(--mut);margin-top:10px;line-height:1.7}
+.foot{text-align:center;color:var(--mut);font-size:12px;padding:8px 0 0}
+.foot a{color:var(--pri);text-decoration:none;font-weight:700}
+*{-webkit-tap-highlight-color:transparent}
+html,body{-webkit-touch-callout:none}
+body{user-select:none;-webkit-user-select:none}
+a,button{touch-action:manipulation}
+</style></head><body>
+<div class="hd"><b><svg width="26" height="26" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#5b2a86"/><ellipse cx="50" cy="50" rx="36" ry="15" fill="none" stroke="#e5c9ff" stroke-width="4" transform="rotate(-30 50 50)"/><circle cx="50" cy="50" r="19" fill="#fff"/><circle cx="76" cy="64" r="6" fill="#ff9f43"/></svg> أوربد</b><a href="/">رجوع للتطبيق</a></div>
+<div class="wrap">
+  <div class="hero"><b>الأمان والخصوصية</b><span>بنقولك بالظبط إيه اللي بيحصل ببياناتك في أوربد، من غير كلام كبير. لو حاجة مش واضحة، اسأل.</span></div>
+
+  <div class="card">
+    <h2>كلمة السر بتاعتك</h2>
+    <p>كلمة السر بتتخزن <b>مشفرة</b>، مش نص عادي. يعني اللي في السيرفر أرقام وحروف ملهاش معنى، ومحدش يقدر يرجع منها كلمة السر الأصلية.</p>
+    <p>ولا إدارة الموقع تقدر تشوف كلمة سرك. لو نسيتها، بتتصفّر بكلمة جديدة، مش بتتقرأ.</p>
+    <p class="mut">التشفير اللي بنستخدمه اسمه PBKDF2 مع ملح (salt) خاص بكل حساب، وبيتكرر 100,000 مرة عشان يبقى صعب تخمينه.</p>
+  </div>
+
+  <div class="card">
+    <h2>إيه اللي بنحفظه عنك</h2>
+    <ul>
+      <li>اسمك واسم المستخدم بتاعك.</li>
+      <li>رقم موبايلك لو انت كتبته (اختياري).</li>
+      <li>البايو بتاعك لو كتبته.</li>
+      <li>منشوراتك وتعليقاتك وتفاعلاتك وقصصك.</li>
+      <li>مين بيتابع مين (المتابعات).</li>
+    </ul>
+    <p class="mut" style="margin-top:8px">القصص بتتمسح لوحدها بعد 24 ساعة.</p>
+  </div>
+
+  <div class="card">
+    <h2>إيه اللي مش بنعمله</h2>
+    <p>مفيش بيع بيانات. مفيش مشاركة مع شركات إعلانات. مفيش إعلانات ولا أدوات تتبع خارجية ولا تحليلات بتحط عليك علامة.</p>
+    <p>مفيش كاميرا ولا ميكروفون ولا موقع بيتاخد من غير ما انت تعمل حاجة.</p>
+  </div>
+
+  <div class="card">
+    <h2>مساحة البنات</h2>
+    <p>المنشورات هناك بتظهر للناس من غير اسم ولا يوزر. لكن التصريح إنك بنت <b>شخصي</b>، والموقع مش بيتحقق منه فعليًا.</p>
+    <p>وصاحب التطبيق (الإدارة) يقدر يشوف مين صاحبة المنشور، وده عشان نقدر نشيل أي إساءة ونوقف الحساب اللي بيأذي حد.</p>
+  </div>
+
+  <div class="card">
+    <h2>الرسائل</h2>
+    <p>الرسائل بينك وبين أي حد خاصة. أي محادثة حد يبلّغ عنها، الإدارة بتراجع المحادثة كلها.</p>
+  </div>
+
+  <div class="card">
+    <h2>حقك في الحذف</h2>
+    <p>لو عايز حسابك يتمسح بكل اللي فيه، كلّم الإدارة من نفس الحساب وهنمسحه.</p>
+  </div>
+
+  <div class="card">
+    <h2>مين صاحب أوربد</h2>
+    <div class="owner">
+      <div class="ke" id="oke">KE</div>
+      <div class="orow"><span class="oname" id="oname">Karim Emad</span><span class="otitle" id="otitle">مطور مواقع</span></div>
+      <div class="oline"></div>
+      <div class="olinks" id="olinks"></div>
+      <div class="ohint" id="ohint">ده الحساب الرسمي على فيسبوك، وتقدر تكلمني على واتساب على نفس الرقم.</div>
+    </div>
+    <p class="mut" style="margin-top:10px">أوربد تطبيق مصري، معمول ومُدار بواسطة صاحبه اللي فوق.</p>
+    <p class="mut" style="margin-top:10px">التطبيق مجاني، ومفيش فيه أي اشتراك مدفوع ولا حاجة بتتباع.</p>
+  </div>
+
+  <div class="foot"><a href="/">أوربد</a> · آخر تحديث للصفحة دي: ديسمبر 2026</div>
+</div>
+
+<script>
+/* بيانات صاحب التطبيق — اللينكات بتتضاف هنا أول ما تيجي */
+var OWNER = {
+  name: 'Karim Emad',
+  title: 'مطور مواقع',
+  links: [
+    { k: 'facebook', label: 'فيسبوك', url: 'https://www.facebook.com/share/1GW3pph3g7/' },
+    { k: 'whatsapp', label: 'واتساب', url: 'https://wa.me/201280045140' }
+  ]
+};
+var ICONS = {
+  instagram: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.1" cy="6.9" r="1.1" fill="currentColor" stroke="none"/></svg>',
+  facebook: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 21v-7.4h2.5l.4-2.9h-2.9V8.9c0-.84.23-1.4 1.44-1.4h1.53V4.9c-.26-.03-1.18-.11-2.25-.11-2.23 0-3.75 1.36-3.75 3.86v2.15H8.1v2.9h2.46V21z"/></svg>',
+  tiktok: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3.2c.4 1.9 1.7 3.3 3.6 3.6v2.6c-1.3 0-2.6-.4-3.6-1.1v5.9c0 3.2-2.6 5.8-5.8 5.8S5 17.4 5 14.2s2.6-5.8 5.8-5.8c.3 0 .6 0 .9.07v2.7c-.3-.1-.6-.15-.9-.15-1.7 0-3.1 1.4-3.1 3.1s1.4 3.1 3.1 3.1 3.1-1.4 3.1-3.1V3.2z"/></svg>',
+  whatsapp: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.2 21.8l5.2-1.4A9.7 9.7 0 1 0 12 2.2Zm0 1.8a7.9 7.9 0 0 1 0 15.8 7.9 7.9 0 0 1-4-1.1l-.3-.2-3 .8.8-2.9-.2-.3A7.9 7.9 0 0 1 12 4Zm-3.2 4c-.2 0-.5.1-.7.3-.3.3-.8.9-.8 1.9s.8 2 1 2.2c.1.2 1.6 2.6 4 3.6 1.9.8 2.3.6 2.7.6.4 0 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3l-1.5-.7c-.2-.1-.4-.1-.5.1l-.6.8c-.1.2-.3.2-.5.1-.2-.1-.9-.3-1.7-1.1-.6-.6-1-1.3-1.1-1.5-.1-.2 0-.3.1-.4l.4-.5c.1-.2.1-.3 0-.5l-.6-1.5c-.2-.4-.3-.4-.5-.4h-.4Z"/></svg>',
+  linkedin: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.8 8.9h2.9V20H4.8zM6.25 4a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM10 8.9h2.8v1.5c.4-.75 1.5-1.75 3.15-1.75 2.4 0 3.55 1.5 3.55 4.1V20h-2.9v-6c0-1.5-.5-2.4-1.75-2.4-1.1 0-1.85.75-1.85 2.4V20H10z"/></svg>'
+};
+(function(){
+  document.getElementById('oname').textContent = OWNER.name;
+  document.getElementById('otitle').textContent = OWNER.title;
+  document.getElementById('oke').textContent = OWNER.name.split(' ').map(function(w){ return w.charAt(0); }).join('').slice(0,2).toUpperCase();
+  var box = document.getElementById('olinks');
+  box.innerHTML = OWNER.links.map(function(l){
+    var cls = 'olink' + (l.url ? '' : ' soon');
+    var href = l.url || '#';
+    var rel = l.url ? ' rel="me noopener" target="_blank"' : '';
+    return '<a class="' + cls + '" href="' + href + '"' + rel + ' data-k="' + l.k + '">' + (ICONS[l.k] || '') + l.label + '</a>';
+  }).join('');
+})();
+</script>
+</body></html>
